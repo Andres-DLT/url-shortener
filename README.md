@@ -4,6 +4,8 @@ Aplicación full-stack para **acortar enlaces y analizar sus clics**: sitios de 
 
 **Stack:** Node.js (Express 5) · PostgreSQL · Redis (caché, Streams y rate limiting) · React 19 + Vite · Docker
 
+**Demo:** https://url-shortener-ya5t.onrender.com (plan gratuito de Render: la primera visita puede tardar un minuto en despertar)
+
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Andres-DLT/url-shortener)
 
 ![Panel de estadísticas de un enlace](docs/panel-claro.png)
