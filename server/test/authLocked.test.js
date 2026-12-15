@@ -6,7 +6,7 @@ import { setupIntegration } from './helpers.js';
 let ctx;
 before(async () => {
   // Producción sin ADMIN_PASSWORD: nunca se deja la gestión abierta.
-  ctx = await setupIntegration({ NODE_ENV: 'production', ADMIN_PASSWORD: '' });
+  ctx = await setupIntegration({ NODE_ENV: 'production', ADMIN_PASSWORD: '', IP_HASH_SALT: 'sal-de-prueba' });
 });
 after(async () => {
   await ctx?.teardown();

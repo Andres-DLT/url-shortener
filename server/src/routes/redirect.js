@@ -42,7 +42,7 @@ redirectRouter.get('/:code', async (req, res, next) => {
   if (req.method === 'GET') {
     trackClick({
       linkId: link.id,
-      ip: req.ip,
+      ip: req.clientIp ?? req.ip,
       ua: req.get('user-agent'),
       referer: req.get('referer'),
     }).catch((err) => logger.error(`no se pudo registrar el clic en ${code}: ${err.message}`));

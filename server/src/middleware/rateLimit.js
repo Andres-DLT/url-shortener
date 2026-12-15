@@ -9,7 +9,7 @@ import { logger } from '../utils/logger.js';
 export function rateLimit({ bucket, max, windowSeconds }) {
   return async (req, res, next) => {
     const window = Math.floor(Date.now() / 1000 / windowSeconds);
-    const key = keys.rateLimit(bucket, req.ip ?? 'unknown', window);
+    const key = keys.rateLimit(bucket, req.clientIp ?? req.ip ?? 'unknown', window);
     let count;
     try {
       const [[, value]] = await redis.multi().incr(key).expire(key, windowSeconds).exec();

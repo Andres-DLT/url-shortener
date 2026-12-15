@@ -14,6 +14,13 @@ export function createApp() {
   app.disable('x-powered-by');
   app.set('trust proxy', config.trustProxy);
 
+  // IP del visitante para el límite de peticiones y la anonimización de clics.
+  app.use((req, _res, next) => {
+    const fromHeader = config.clientIpHeader && req.get(config.clientIpHeader)?.split(',')[0].trim();
+    req.clientIp = fromHeader || req.ip || 'unknown';
+    next();
+  });
+
   app.use(helmet({
     contentSecurityPolicy: {
       directives: {
@@ -22,6 +29,10 @@ export function createApp() {
       },
     },
   }));
+  app.use((_req, res, next) => {
+    res.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    next();
+  });
 
   app.get('/health', async (req, res) => {
     const check = async (fn) => {

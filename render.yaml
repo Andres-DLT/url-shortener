@@ -31,7 +31,11 @@ services:
         generateValue: true
       - key: SESSION_SECRET
         generateValue: true
-      # Render pone un proxy delante: la IP real del visitante viene en X-Forwarded-For.
+      # Render está detrás de Cloudflare, que fija CF-Connecting-IP con la IP real del visitante.
+      # X-Forwarded-For no sirve para esto: Render añade entradas pero no borra las que envía el cliente.
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip
+      # Respaldo si la cabecera anterior faltara: Express toma la IP de X-Forwarded-For.
       - key: TRUST_PROXY
         value: "true"
       # Panel visible para cualquiera en modo solo lectura (útil como portafolio).

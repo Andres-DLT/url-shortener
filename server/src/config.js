@@ -39,8 +39,11 @@ export const config = {
   redisUrl: process.env.REDIS_URL ?? 'redis://localhost:6379',
   // Proxies de confianza delante de la app (para leer la IP real de X-Forwarded-For).
   trustProxy: trustProxy(process.env.TRUST_PROXY),
-  // Sal para anonimizar IPs. Cámbiala en producción.
-  ipHashSalt: process.env.IP_HASH_SALT ?? 'cambia-esta-sal-en-produccion',
+  // Cabecera que fija el proxy del borde con la IP real y que el cliente no puede falsear
+  // (p. ej. cf-connecting-ip detrás de Cloudflare, como en Render). Tiene prioridad sobre X-Forwarded-For.
+  clientIpHeader: (process.env.CLIENT_IP_HEADER || '').trim().toLowerCase() || null,
+  // Sal para anonimizar IPs. En producción es obligatoria (ver la comprobación al final).
+  ipHashSalt: process.env.IP_HASH_SALT ?? 'sal-de-desarrollo',
   auth: {
     // Sin contraseña: en desarrollo todo está abierto; en producción la gestión queda bloqueada.
     adminPassword: process.env.ADMIN_PASSWORD || null,
@@ -66,3 +69,12 @@ export const config = {
   },
   clientDist: process.env.CLIENT_DIST ?? path.join(root, '..', 'client', 'dist'),
 };
+
+// Fail fast: en producción no se arranca con valores de desarrollo.
+if (env === 'production') {
+  const missing = ['DATABASE_URL', 'REDIS_URL', 'IP_HASH_SALT'].filter((name) => !process.env[name]);
+  if (config.auth.adminPassword && !config.auth.sessionSecret) missing.push('SESSION_SECRET');
+  if (missing.length) {
+    throw new Error(`Faltan variables obligatorias en producción: ${missing.join(', ')}`);
+  }
+}

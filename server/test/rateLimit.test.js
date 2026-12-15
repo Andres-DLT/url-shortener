@@ -22,3 +22,18 @@ it('limita la creación de enlaces por IP', async () => {
   // Otra IP tiene su propio contador.
   await create('203.0.113.8').expect(201);
 });
+
+it('con CLIENT_IP_HEADER usa esa cabecera y no X-Forwarded-For', async () => {
+  const { config } = await import('../src/config.js');
+  const previous = config.clientIpHeader;
+  config.clientIpHeader = 'cf-connecting-ip';
+  try {
+    const create = (ip, spoof) =>
+      request(ctx.app).post('/api/links').set('CF-Connecting-IP', ip).set('X-Forwarded-For', spoof).send({ url: 'https://ejemplo.com' });
+    for (let i = 0; i < 3; i += 1) await create('198.51.100.9', `10.0.0.${i}`).expect(201);
+    // Cambiar X-Forwarded-For no evita el límite.
+    await create('198.51.100.9', '10.9.9.9').expect(429);
+  } finally {
+    config.clientIpHeader = previous;
+  }
+});

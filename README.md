@@ -247,7 +247,8 @@ Todas las variables se documentan en [`.env.example`](.env.example). Las más im
 | `ADMIN_PASSWORD` | — | Contraseña de administración. Sin ella, todo queda abierto en desarrollo y la gestión se bloquea en producción. |
 | `PUBLIC_DASHBOARD` | `true` | `true`: el panel se ve sin sesión (solo lectura). `false`: también hace falta sesión para verlo. |
 | `SEED_DEMO_ON_EMPTY` | `false` | Carga los enlaces de demostración al arrancar si la base de datos está vacía. |
-| `TRUST_PROXY` | `0` | Proxies de confianza (número de saltos o `true`) para leer la IP real de `X-Forwarded-For`. Sin esto, todas las visitas parecerían venir del proxy. |
+| `TRUST_PROXY` | `0` | Proxies de confianza (número de saltos o `true`) para leer la IP real de `X-Forwarded-For`. Sin esto, todas las visitas parecerían venir del proxy. Usa `true` solo si el último proxy borra el `X-Forwarded-For` que envía el cliente. |
+| `CLIENT_IP_HEADER` | — | Cabecera con la IP real que fija el proxy del borde y el cliente no puede falsear (p. ej. `cf-connecting-ip`). Tiene prioridad sobre `X-Forwarded-For`; en Render se usa esta. |
 | `RUN_WORKER_INLINE` | `true` | Ejecuta el worker dentro del proceso web. |
 | `STATS_CACHE_TTL` | `60` | Segundos de caché de las estadísticas (además de la invalidación por versión). |
 
@@ -288,3 +289,9 @@ Todas las variables se documentan en [`.env.example`](.env.example). Las más im
 - Dominios personalizados y parámetros UTM.
 - Tablas resumen precalculadas (por hora y día) o TimescaleDB cuando `clicks` crezca a cientos de millones de filas.
 - Exportar estadísticas a CSV.
+
+## Licencia
+
+MIT © 2026 Andres De La Torre F. Consulta [LICENSE](LICENSE).
+
+Este producto incluye datos GeoLite2 creados por MaxMind, disponibles en [maxmind.com](https://www.maxmind.com) bajo licencia CC BY-SA 4.0 (a través de `geoip-lite`).
