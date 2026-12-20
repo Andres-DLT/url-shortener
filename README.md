@@ -18,6 +18,10 @@ Aplicación full-stack para **acortar enlaces y analizar sus clics**: sitios de 
 
 ---
 
+## Prueba guiada
+
+Abre [/blog-redis](https://url-shortener-ya5t.onrender.com/blog-redis) y observa en la pestaña Red la respuesta **302** hacia la documentación de Redis. Busca el enlace en el panel de solo lectura. La redirección termina antes de que el procesamiento asíncrono actualice los agregados. El conteo puede tardar en cambiar. Compara el [servidor](server/) con el [panel](client/).
+
 ## Funcionalidades
 
 - **Acortar enlaces** con código aleatorio (`/k3x9a2m`) o **alias personalizado** (`/promo-navidad`), título opcional y **fecha de caducidad**.
