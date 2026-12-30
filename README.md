@@ -1,6 +1,6 @@
 # Acortador de URLs con analíticas
 
-**[Abrir el panel de solo lectura](https://url-shortener-ya5t.onrender.com)** · [Ficha en el portafolio](https://andres-dlt.github.io/?lang=es&q=url-shortener)
+**[Abrir el panel de solo lectura](https://url-shortener-ya5t.onrender.com)** · [Ficha en el portafolio](https://andres-dlt.github.io/?lang=es&q=url-shortener) · [English guide](README.en.md)
 
 Compara los clics y los orígenes de tráfico de los enlaces de ejemplo. El servicio resuelve el destino y envía el evento a una cola de Redis. Un proceso separado actualiza las estadísticas para que la redirección no tenga que esperar al análisis. Render puede tardar en iniciar.
 
