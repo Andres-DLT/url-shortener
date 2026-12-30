@@ -1,14 +1,14 @@
 # Acortador de URLs con analíticas
 
-[Panel del portafolio](https://andres-dlt.github.io/?lang=es) · [Ver ficha de url-shortener](https://andres-dlt.github.io/?lang=es&q=url-shortener)
+**[Abrir el panel de solo lectura](https://url-shortener-ya5t.onrender.com)** · [Ficha en el portafolio](https://andres-dlt.github.io/?lang=es&q=url-shortener)
+
+Compara los clics y los orígenes de tráfico de los enlaces de ejemplo. El servicio resuelve el destino y envía el evento a una cola de Redis. Un proceso separado actualiza las estadísticas para que la redirección no tenga que esperar al análisis. Render puede tardar en iniciar.
 
 [Código](#guía-del-código) · [Inicio local](#puesta-en-marcha-local) · [API](#api) · [Configuración](#configuración)
 
 Aplicación full-stack para **acortar enlaces y analizar sus clics**: sitios de referencia (referrers), países y ciudades, dispositivos, navegadores, sistemas operativos y horas de actividad, todo en un panel de control.
 
 **Stack:** Node.js (Express 5) · PostgreSQL · Redis (caché, Streams y rate limiting) · React 19 + Vite · Docker
-
-**Demo:** https://url-shortener-ya5t.onrender.com (plan gratuito de Render: la primera visita puede tardar un minuto en despertar)
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Andres-DLT/url-shortener)
 
