@@ -2,6 +2,8 @@
 
 [Panel del portafolio](https://andres-dlt.github.io/?lang=es) · [Ver ficha de url-shortener](https://andres-dlt.github.io/?lang=es&q=url-shortener)
 
+[Código](#guía-del-código) · [Inicio local](#puesta-en-marcha-local) · [API](#api) · [Configuración](#configuración)
+
 Aplicación full-stack para **acortar enlaces y analizar sus clics**: sitios de referencia (referrers), países y ciudades, dispositivos, navegadores, sistemas operativos y horas de actividad, todo en un panel de control.
 
 **Stack:** Node.js (Express 5) · PostgreSQL · Redis (caché, Streams y rate limiting) · React 19 + Vite · Docker
@@ -23,6 +25,10 @@ Aplicación full-stack para **acortar enlaces y analizar sus clics**: sitios de 
 ## Guía del código
 
 Sigue la redirección desde [`server/src/routes/`](server/src/routes/) y el procesamiento de eventos en [`server/src/worker.js`](server/src/worker.js). Si un clic tarda en aparecer en [`client/`](client/), comprueba la conexión de [`server/src/redis.js`](server/src/redis.js) y el estado del consumidor.
+
+### Comprobación práctica
+
+Antes de diagnosticar un enlace, consulta `http://localhost:3000/health`. Una respuesta 503 indica que debes revisar PostgreSQL o Redis. Si la redirección funciona pero el contador no cambia, revisa el consumidor de eventos antes de generar más clics.
 
 ## Prueba guiada
 
