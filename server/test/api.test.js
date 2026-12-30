@@ -133,7 +133,7 @@ describe('redirecciones y analíticas', () => {
   });
 
   it('informa del estado de Postgres y Redis', async () => {
-    const res = await request(ctx.app).get('/health').expect(200);
+    const res = await request(ctx.app).get('/health').expect('Cache-Control', 'no-store').expect(200);
     assert.deepEqual(res.body, { status: 'ok', postgres: 'ok', redis: 'ok' });
   });
 });

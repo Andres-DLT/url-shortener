@@ -35,6 +35,9 @@ export function createApp() {
   });
 
   app.get('/health', async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    const revision = process.env.RENDER_GIT_COMMIT;
+    if (revision && /^[a-f0-9]{40}$/i.test(revision)) res.set('X-Deploy-Commit', revision);
     const check = async (fn) => {
       try {
         await fn();
