@@ -29,7 +29,7 @@ export function ChartCard({ title, subtitle, table, className = '', children }) 
 export function DataTable({ columns, rows, caption }) {
   if (rows.length === 0) return <div className="empty-chart">Sin datos en este periodo</div>;
   return (
-    <div className="table-wrap">
+    <div className="table-wrap" tabIndex={0}>
       <table className="table data-table">
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead>
