@@ -109,6 +109,14 @@ Las migraciones están en `server/src/db/migrations/` y se aplican al arrancar, 
 
 ---
 
+## Comprobar el despliegue de main
+
+Render recibe los cambios de `main` mediante su aplicación de GitHub. El servicio debe tener acceso a este repositorio y el despliegue automático configurado en **On Commit**. Las pruebas de CI y la publicación se ejecutan en paralelo.
+
+[Verify Render deployment](.github/workflows/verify-render.yml) comprueba que [la ruta de salud](https://url-shortener-ya5t.onrender.com/health) responde con PostgreSQL y Redis en estado `ok` y que la cabecera `X-Deploy-Commit` coincide con el commit enviado. Si llega otro cambio mientras se está verificando el anterior, la comprobación se concentra en el más reciente. Puedes consultar la cabecera con `curl -i https://url-shortener-ya5t.onrender.com/health`.
+
+Si el flujo falla, compara el commit de GitHub con el evento en Render. Si falta el evento, revisa el acceso de la aplicación de GitHub. Si existe, consulta el registro de compilación y el estado de salud. El flujo solo verifica el resultado y no necesita credenciales de Render.
+
 ## Desplegar gratis en producción (Render + Neon)
 
 El repositorio incluye un Blueprint de Render ([`render.yaml`](render.yaml)) para desplegar con un clic sin pagar nada:
